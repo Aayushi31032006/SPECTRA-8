@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased — 0.2.0 development candidate
+- Flattened the repository so the GitHub ZIP has the Arduino library structure at its root; corrected ZIP-install metadata.
 - Updated installation, calibration, API and verification documentation.
 - Added host-side tests with mock Arduino/ADS1115 interfaces.
 - Reject zero-duration calibration and clear derived state when calibration resets.

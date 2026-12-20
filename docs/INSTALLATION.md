@@ -14,20 +14,17 @@ This document describes the current SPECTRA-8 Arduino library source tree. Versi
 
 The library currently includes `Adafruit_ADS1X15.h`. It does not use the separate `ADS1115-master` archive.
 
-## Install using Arduino IDE
+## Install from a ZIP using Arduino IDE
 
-1. Download and extract the SPECTRA-8 repository/archive.
-2. Confirm that the extracted library folder contains `library.properties`, `src/`, `examples/`, and `README.md` directly inside it.
-3. Copy the complete `SPECTRA-8` folder into the sketchbook `libraries` directory. Typical locations are:
-   - Windows: `Documents/Arduino/libraries/`
-   - macOS: `~/Documents/Arduino/libraries/`
-   - Linux: `~/Arduino/libraries/`
-4. In Arduino IDE, open **Tools → Manage Libraries**.
-5. Search for and install **Adafruit ADS1X15**. Install **Adafruit BusIO** if the Library Manager does not install it automatically.
-6. Restart Arduino IDE.
-7. Open **File → Examples → SPECTRA-8 → Basic_SensorReading**.
-8. Select the correct board, processor/bootloader option, and port. For a classic Nano clone, the processor may need to be set to **ATmega328P (Old Bootloader)**.
-9. Compile before uploading.
+1. On the GitHub repository page, select **Code → Download ZIP**. Keep the ZIP compressed.
+2. In Arduino IDE, choose **Sketch → Include Library → Add .ZIP Library...** and select the downloaded file.
+3. In **Tools → Manage Libraries**, search for and install **Adafruit ADS1X15**. Install **Adafruit BusIO** if the Library Manager does not install it automatically.
+4. Restart Arduino IDE.
+5. Open **File → Examples → SPECTRA-8 → Basic_SensorReading**.
+6. Select the correct board, processor/bootloader option, and port. For a classic Nano clone, the processor may need to be set to **ATmega328P (Old Bootloader)**.
+7. Compile before uploading the sketch to the board.
+
+The repository root is the Arduino library root. A valid ZIP has one project folder containing `library.properties`, `src/`, and `examples/` directly inside it. If creating a ZIP manually, compress the project folder itself, not a parent folder that contains another `SPECTRA-8` folder. Do not select `library.properties` alone or extract the download before using **Add .ZIP Library**.
 
 ## First test sequence
 
@@ -44,7 +41,7 @@ Do not proceed to position-based robot control if the sensor readings, calibrati
 - `Adafruit_ADS1X15.h: No such file`: install Adafruit ADS1X15.
 - `Adafruit_I2CDevice.h: No such file`: install/update Adafruit BusIO.
 - `Adafruit_ADS1X15::begin` signature mismatch: record the installed library version and compiler error; do not randomly edit the library API. Compatibility must be checked against the installed version.
-- Example not visible: check that the folder nesting is exactly `libraries/SPECTRA-8/library.properties`, then restart the IDE.
+- Example not visible: check that the installed folder contains `library.properties` directly (for example, `libraries/SPECTRA-8/library.properties`), then restart the IDE. If the ZIP contains an extra nested project folder, download it again from the repository root or create a ZIP of the project folder itself.
 
 ## Reproducibility information
 

@@ -34,10 +34,12 @@ These are software defaults. Check your board's wiring, sensor polarity, and ADC
 
 ## Install
 
-1. Install **Adafruit ADS1X15** from Arduino IDE Library Manager, along with **Adafruit BusIO** if prompted.
-2. Copy the `SPECTRA-8` folder into your sketchbook's `libraries` directory.
-3. Restart Arduino IDE.
-4. Open an example from **File → Examples → SPECTRA-8**.
+1. Download this repository as a ZIP using GitHub's **Code → Download ZIP** button.
+2. In Arduino IDE, choose **Sketch → Include Library → Add .ZIP Library...** and select the downloaded ZIP. Do not extract it first.
+3. Install **Adafruit ADS1X15** from Library Manager, along with **Adafruit BusIO** if prompted.
+4. Restart Arduino IDE and open an example from **File → Examples → SPECTRA-8**.
+
+The repository root is the library root: the downloaded ZIP must contain a single top-level project folder with `library.properties`, `src/`, and `examples/` directly inside it. If making a ZIP manually, zip the project folder itself; do not zip an extra parent folder around it.
 
 For board setup, dependency details, and a recommended first-run sequence, see [Installation](docs/INSTALLATION.md) and [Hardware Setup](docs/HARDWARE_SETUP.md).
 
@@ -115,4 +117,4 @@ Please report reproducible issues with the board and core version, Adafruit ADS1
 
 ## License and repository status
 
-SPECTRA-8 is licensed under the [MIT License](LICENSE). The GitHub URL in `library.properties` could not be verified as publicly accessible during the final check. Confirm the repository URL and visibility before submitting or publishing the library.
+SPECTRA-8 is licensed under the [MIT License](LICENSE).
