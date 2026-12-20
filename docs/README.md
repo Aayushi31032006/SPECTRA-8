@@ -15,4 +15,4 @@ Welcome to the SPECTRA-8 documentation. This folder contains setup, usage, API, 
 
 ## Documentation status
 
-These documents describe the current source code and its intended reference configuration. SPECTRA-8 `0.2.0` remains an unreleased development candidate. Test rows marked **Pending** are unverified; **Passed locally** entries apply only to the evidence listed. Please report discrepancies between the documentation, source, and physical hardware before relying on the library in a competition or production robot.
+These documents describe the current source code and its intended reference configuration. The library metadata currently identifies this development version as `0.1.0`. Compatibility targets and hardware checks are not verified unless a result is explicitly recorded. Please report discrepancies between the documentation, source, and physical hardware before relying on the library in a competition or production robot.

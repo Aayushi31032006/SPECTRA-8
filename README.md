@@ -1,8 +1,10 @@
 # SPECTRA-8
 
-SPECTRA-8 is an Arduino library for reading an eight-channel analog reflective IR sensor array through two ADS1115 ADCs. It provides sensor readings, calibration, black/white classification, line-position estimates, and basic sensor diagnostics.
+Welcome to SPECTRA-8. This Arduino library reads an eight-channel analog reflective IR sensor array through two ADS1115 ADCs. It gives you the raw readings and tools to calibrate the sensors, distinguish black from white, and estimate where a line sits under the array.
 
-This project is an **unreleased development candidate**. It has not yet been verified on the documented physical hardware. Please treat the hardware and compatibility notes below as the current reference configuration, not as a guarantee for every board or sensor array.
+The goal is to make the sensor easier to understand and use in your own Arduino projects. The examples start with raw readings and build toward calibration and line position. Motor control and robot behavior stay in your sketch, so you can keep building your project your way.
+
+This project is still in development and has not yet been verified on the documented physical hardware. The setup below is a reference configuration, not a promise that every board or sensor array will behave the same way.
 
 ## What it does
 
@@ -32,14 +34,16 @@ These are software defaults. Check your board's wiring, sensor polarity, and ADC
 
 > **Electrical safety:** An ADS1115 input must stay between ground and the device's supply voltage. `GAIN_ONE` does not make a 5 V signal safe when the ADC is powered at 3.3 V. Check the breakout board's specifications before connecting sensor outputs.
 
-## Install
+## Getting started
 
-1. Download this repository as a ZIP using GitHub's **Code → Download ZIP** button.
-2. In Arduino IDE, choose **Sketch → Include Library → Add .ZIP Library...** and select the downloaded ZIP. Do not extract it first.
-3. Install **Adafruit ADS1X15** from Library Manager, along with **Adafruit BusIO** if prompted.
-4. Restart Arduino IDE and open an example from **File → Examples → SPECTRA-8**.
+You will need an Arduino board with I2C, two ADS1115 modules, an eight-channel analog reflective IR sensor array, and the **Adafruit ADS1X15** library. Install Adafruit ADS1X15 from Library Manager; install **Adafruit BusIO** too if Arduino IDE prompts you.
 
-The repository root is the library root: the downloaded ZIP must contain a single top-level project folder with `library.properties`, `src/`, and `examples/` directly inside it. If making a ZIP manually, zip the project folder itself; do not zip an extra parent folder around it.
+To install SPECTRA-8 manually:
+
+1. Download and extract this repository.
+2. Copy the folder containing `library.properties`, `src/`, and `examples/` into your Arduino sketchbook's `libraries` folder.
+3. Restart Arduino IDE.
+4. Open **File → Examples → SPECTRA8**.
 
 For board setup, dependency details, and a recommended first-run sequence, see [Installation](docs/INSTALLATION.md) and [Hardware Setup](docs/HARDWARE_SETUP.md).
 
@@ -77,7 +81,7 @@ void loop() {
 }
 ```
 
-For calibrated readings, first call `calibrate()` while moving every sensor over both the black line and white background. Then use `read()` and `normalize()` before calling `classify()` or `calculatePosition()`. See [Calibration and Position](docs/CALIBRATION_AND_POSITION.md) for the full sequence and interpretation.
+This quick start prints raw ADC readings so you can check that the hardware is connected. To use calibrated readings, first call `calibrate()` while moving every sensor over both the black line and white background. Then use `read()` and `normalize()` before calling `classify()` or `calculatePosition()`. The [Calibration and Position guide](docs/CALIBRATION_AND_POSITION.md) walks through the full sequence and explains the results.
 
 ## Examples
 
@@ -107,14 +111,14 @@ Position is a weighted coordinate from `0` (S1, left) to `65535` (S8, right), wi
 - [Testing and Compatibility](docs/TESTING.md)
 - [Contributing](docs/CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
-- [MIT License](LICENSE)
+- License status: see [License and repository status](#license-and-repository-status).
 
 ## Project status
 
-The project metadata identifies version `0.2.0` as an unreleased development candidate. The library source compiles with strict warnings against the repository's mock interfaces, all six example sketches pass mock-based syntax checks, and the host unit tests pass. These checks do not replace a build with the real Arduino core and Adafruit libraries, which has not yet been verified here. Physical hardware also remains unverified.
+This is an early development version (`0.1.0`, as listed in `library.properties`), not a hardware-verified release. Arduino CLI is not installed in this environment, and the unit-test source file is currently empty, so no host unit-test or real Arduino build is claimed here. The GitHub Actions workflow is configured to compile all six examples against four AVR board targets; check its status on GitHub for the latest results. Physical sensor hardware has not been verified.
 
 Please report reproducible issues with the board and core version, Adafruit ADS1X15 and BusIO versions, wiring, sketch used, and full compiler or runtime output. See [Testing and Compatibility](docs/TESTING.md) for the validation status and release checks.
 
 ## License and repository status
 
-SPECTRA-8 is licensed under the [MIT License](LICENSE).
+SPECTRA-8 is distributed under the [MIT License](LICENSE). The license names the project contributors as copyright holders. The repository URL in `library.properties` points to this project's GitHub repository.

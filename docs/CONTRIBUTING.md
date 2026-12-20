@@ -1,35 +1,38 @@
-# Contributing
 
-Thank you for considering a contribution to SPECTRA-8.
+# SPECTRA-8 Contribution Guidelines
 
-## Before opening an issue
+Thank you for your interest in contributing to SPECTRA-8.
 
-- Check the README and relevant documentation under `docs/`.
-- Search existing issues for the same behavior.
-- Reproduce the problem with the smallest relevant example.
-- Record the board, toolchain, dependency versions, wiring, and complete error output.
+## Development Principles
 
-## Bug reports
+- Maintain readable and structured code.
+- Preserve the existing API where possible.
+- Keep examples understandable.
+- Document new functionality.
+- Verify changes before submitting.
+- Maintain compatibility with the supported Arduino platforms.
 
-A useful report includes the SPECTRA-8 version/commit, Arduino board and core version, Arduino IDE/CLI version, Adafruit ADS1X15 and BusIO versions, the example used, expected behavior, actual behavior, serial output, and wiring details.
+## Pull Requests
 
-## Pull requests
+Every pull request should:
 
-- Keep changes focused and explain the problem being solved.
-- Preserve the documented sensor numbering convention unless a deliberate breaking change is proposed.
-- Update examples and documentation when public behavior changes.
-- Do not claim hardware compatibility without testing on that hardware.
-- Include compile/test results and identify any tests that could not be run.
-- Avoid adding motor control, PID, or maze-solving behavior to this sensor library; those belong in separate application projects.
+1. Explain the purpose of the change.
+2. Describe modified files.
+3. Include testing information.
+4. Mention any compatibility impact.
+5. Include documentation updates where necessary.
 
-## Development expectations
+## Issue Reports
 
-- Prefer clear, portable Arduino C++.
-- Avoid dynamic memory allocation unless justified.
-- Validate public configuration and input boundaries.
-- Document blocking calls and failure behavior.
-- Keep default behavior aligned with the documented reference SPECTRA-8 wiring.
+Provide enough information to reproduce the issue, including the board, IDE version, hardware configuration and error output.
+
+## Contributors
+
+- Aayushi Jitendra Ramani — Lead Contributor
+- Jiya Modak — Second Lead Contributor
+- Tanvi Gopale — Contributor
+- Aryan Ramesh Chandran — Contributor
 
 ## License
 
-This project is distributed under the [MIT License](../LICENSE). Before contributing, make sure you have the right to provide your changes under those terms.
+Contributions are subject to the project's [MIT License](../LICENSE).

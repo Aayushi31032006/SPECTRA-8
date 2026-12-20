@@ -1,3 +1,24 @@
+
+/*
+ * SPECTRA-8
+ * 8-Channel Analog IR Sensor Library for Arduino
+ * Using Dual ADS1115 ADCs
+ *
+ * Project Contributors:
+ *
+ * Lead Contributor:
+ * Aayushi Jitendra Ramani
+ *
+ * Second Lead Contributor:
+ * Jiya Modak
+ *
+ * Contributors:
+ * Tanvi Gopale
+ * Aryan Ramesh Chandran
+ *
+ * License: MIT
+ */
+
 #include "SPECTRA_8.h"
 
 SPECTRA8::SPECTRA8() : wire_(&Wire), adc1Ready_(false), adc2Ready_(false),

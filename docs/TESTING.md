@@ -1,88 +1,76 @@
-# Testing and Compatibility
 
-## Release status
+# SPECTRA-8 Testing Guide
 
-SPECTRA-8 `0.2.0` is an unreleased development candidate. The presence of this test plan does not mean every test has passed. Results below identify the checks completed so far; do not claim that the library is fully tested, production-ready, or compatible with every Arduino board.
+This document describes the testing process for the SPECTRA-8 Arduino library.
 
-## Validation layers
+## Testing Objectives
 
-### 1. Static/source review
+- Verify library initialization.
+- Verify dual ADS1115 communication.
+- Verify all eight sensor channels.
+- Verify raw ADC readings.
+- Verify voltage conversion.
+- Verify calibration.
+- Verify normalization.
+- Verify black and white classification.
+- Verify line position calculation.
+- Verify sensor diagnostics.
 
-- Check array bounds and sensor index handling.
-- Check calibration behavior for zero/insufficient ranges.
-- Check configuration validation, including channel values and duplicate ADC addresses.
-- Check behavior after partial/failed reads.
-- Check integer overflow and scaling boundaries.
-- Review blocking behavior and timing assumptions.
+## Software Compatibility Targets
 
-### 2. Compile matrix
+The intended development targets are:
 
-Compile the library and every example using documented versions of the Arduino core and Adafruit dependencies. The initial target should be Arduino Nano (ATmega328P). Additional boards should be listed only after they are actually compiled.
+- Arduino IDE 1.8.x.
+- Arduino IDE 2.x.
+- Arduino CLI.
 
-| Board / core | Toolchain version | Dependency versions | Examples compiled | Result | Date / CI link |
-|---|---|---|---|---|---|
-| Arduino Nano (ATmega328P) | Not yet recorded | Not yet recorded | Not yet verified | Pending | — |
+These are compatibility targets and should not be considered fully verified until tested.
 
-### 3. Automated logic tests
+## Board Compatibility Targets
 
-Where practical, test the processing logic independently of hardware using controlled sample values or a mock ADC layer. At minimum, cover:
-
-- All sensors at calibrated minimum and maximum.
-- Black-higher and black-lower polarity.
-- Values below/above calibration extrema and clamping.
-- Zero-duration calibration and calibration with insufficient range.
-- Position at left, center, and right.
-- No eligible strength and invalid position handling.
-- Threshold boundaries at 0 and 1000.
-- Invalid sensor indices and invalid channel mappings.
-- Failed ADC initialization and failed/partial reads.
-
-### 4. Physical hardware tests
-
-On a real reference assembly:
-
-- Verify both I2C addresses.
-- Verify all eight sensor-to-channel mappings individually.
-- Record raw values over black and white for every channel.
-- Confirm polarity and calibration range for each channel.
-- Verify classification at the intended height and ambient lighting.
-- Move a line from left to center to right and confirm position/error direction.
-- Run a sustained reading test and record resets, lockups, missed reads, and drift.
-- Repeat after power cycling.
-
-### 5. User acceptance
-
-Have a second person follow only the installation and hardware documentation on a clean Arduino IDE installation. Record any unclear step, dependency issue, compile error, or wiring ambiguity and update the docs.
-
-## Results log
-
-| Test | Status | Evidence |
+| Board | FQBN | Status |
 |---|---|---|
-| Library source compile against mock interfaces | Passed locally | `g++ -std=c++11 -Wall -Wextra -Werror` |
-| Host-side unit tests | Passed locally | Mock Arduino/ADS1115 interfaces |
-| All six example syntax checks against mock interfaces | Passed locally | `g++ -std=c++11 -Wall -Wextra -Werror -fsyntax-only` |
-| Basic_SensorReading compile | Pending | Not recorded |
-| Automatic_Sensors_Calibration compile | Pending | Not recorded |
-| Black_White_LineDetection compile | Pending | Not recorded |
-| LinePosition compile | Pending | Not recorded |
-| Sensor_Diagnostics compile | Pending | Not recorded |
-| CustomConfiguration compile | Pending | Not recorded |
-| Dual-ADS1115 hardware test | Pending | Not recorded |
-| Eight-channel mapping test | Pending | Not recorded |
-| Black/white polarity test | Pending | Not recorded |
-| Calibration repeatability test | Pending | Not recorded |
-| Position left/center/right test | Pending | Not recorded |
-| Second-user clean installation | Pending | Not recorded |
+| Arduino Uno | arduino:avr:uno | Pending |
+| Arduino Nano | arduino:avr:nano | Pending |
+| Arduino Pro Mini | arduino:avr:pro | Pending |
+| LilyPad Arduino | arduino:avr:lilypad | Pending |
 
-## Release gate
+## Example Compilation
 
-A stable release should not be tagged until:
+Compile each example separately:
 
-1. All examples compile on the declared reference board/toolchain.
-2. Automated logic tests pass.
-3. Physical hardware tests pass on the documented reference assembly.
-4. Documentation matches the actual tested wiring and behavior.
-5. Known limitations and supported configurations are stated clearly.
-6. CI/build evidence and hardware test evidence are linked or summarized here.
+- Automatic_Sensors_Calibration
+- Basic_SensorReading
+- Black_White_LineDetection
+- CustomConfiguration
+- LinePosition
+- Sensor_Diagnostics
 
-Compatibility claims must be specific. For example, “compiled with Arduino AVR Boards version X and tested on an Arduino Nano ATmega328P with Adafruit ADS1X15 version Y” is meaningful; “works with every Arduino” is not.
+## Hardware Testing Checklist
+
+- [ ] Arduino initializes successfully.
+- [ ] ADS1115 at 0x48 is detected.
+- [ ] ADS1115 at 0x49 is detected.
+- [ ] All eight sensor channels return readings.
+- [ ] Raw ADC values are reasonable.
+- [ ] Voltage readings are correct.
+- [ ] Calibration completes successfully.
+- [ ] Black surface is detected correctly.
+- [ ] White surface is detected correctly.
+- [ ] Line position is calculated correctly.
+- [ ] Sensor diagnostics are correct.
+
+## Test Results
+
+| Test | Result | Evidence / limitation |
+|---|---|---|
+| Library source and all six examples syntax-checked against repository mocks | Passed locally | `g++ -std=c++11 -Wall -Wextra -Werror`; this does not replace a build with the Arduino core and Adafruit libraries |
+| Host unit tests | Not run | `test/test_SPECTRA_8.cpp` is empty in this checkout |
+| Arduino board/example builds | Pending | The GitHub Actions workflow is configured; check its run results |
+| Physical sensor hardware | Pending | No hardware test results are recorded |
+
+Do not mark a test as passed without performing it.
+
+## Current Verification Status
+
+Hardware verification and compatibility testing must be recorded as completed only after actual testing.
