@@ -3,6 +3,12 @@
 
 All notable changes to SPECTRA-8 will be documented in this file.
 
+## Unreleased
+
+- Validate ADC configuration before initializing hardware and retain the last complete sample after a failed read.
+- Add host unit tests, include them in GitHub Actions, and use Arduino's standard `keywords.txt` filename.
+- Align Arduino library metadata and user-facing documentation with the SPECTRA-8 project name.
+
 ## [0.1.0] - Initial Development Release
 
 ### Added

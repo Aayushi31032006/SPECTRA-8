@@ -62,7 +62,7 @@ After installation:
 
 1. Open Arduino IDE.
 2. Navigate to File → Examples.
-3. Locate **SPECTRA8**.
+3. Locate **SPECTRA-8**.
 4. Open Basic_SensorReading.
 5. Select your Arduino board.
 6. Compile the example.

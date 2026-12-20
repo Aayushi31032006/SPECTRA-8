@@ -1,6 +1,9 @@
 
 name: SPECTRA-8 Arduino Compatibility
 
+permissions:
+  contents: read
+
 on:
   push:
     branches: [main, master]
@@ -9,6 +12,23 @@ on:
   workflow_dispatch:
 
 jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and run host tests
+        run: |
+          g++ -std=c++11 -Wall -Wextra -Werror \
+            -Itest/mocks -Isrc \
+            test/test_SPECTRA_8.cpp \
+            test/mocks/mocks_arduino_runtime.cpp \
+            src/SPECTRA_8.cpp \
+            -o "$RUNNER_TEMP/spectra8-host-tests"
+          "$RUNNER_TEMP/spectra8-host-tests"
+
   compile:
     runs-on: ubuntu-latest
 
@@ -20,14 +40,6 @@ jobs:
           - arduino:avr:nano
           - arduino:avr:pro
           - arduino:avr:lilypad
-
-        example:
-          - Basic_SensorReading
-          - Automatic_Sensors_Calibration
-          - Black_White_LineDetection
-          - LinePosition
-          - Sensor_Diagnostics
-          - CustomConfiguration
 
     steps:
       - name: Checkout repository
@@ -46,9 +58,17 @@ jobs:
         run: |
           arduino-cli lib install "Adafruit ADS1X15"
 
-      - name: Compile example
+      - name: Compile all examples
         run: |
-          arduino-cli compile \
-            --fqbn "${{ matrix.board }}" \
-            --library "$GITHUB_WORKSPACE" \
-            "$GITHUB_WORKSPACE/examples/${{ matrix.example }}"
+          for example in \
+            Basic_SensorReading \
+            Automatic_Sensors_Calibration \
+            Black_White_LineDetection \
+            LinePosition \
+            Sensor_Diagnostics \
+            CustomConfiguration; do
+            arduino-cli compile \
+              --fqbn "${{ matrix.board }}" \
+              --library "$GITHUB_WORKSPACE" \
+              "$GITHUB_WORKSPACE/examples/$example"
+          done

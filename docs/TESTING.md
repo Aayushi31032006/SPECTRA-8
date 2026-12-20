@@ -28,12 +28,14 @@ These are compatibility targets and should not be considered fully verified unti
 
 ## Board Compatibility Targets
 
-| Board | FQBN | Status |
-|---|---|---|
-| Arduino Uno | arduino:avr:uno | Pending |
-| Arduino Nano | arduino:avr:nano | Pending |
-| Arduino Pro Mini | arduino:avr:pro | Pending |
-| LilyPad Arduino | arduino:avr:lilypad | Pending |
+Local compile matrix completed on 2026-12-20 using Arduino CLI 1.6.1, Arduino AVR Boards 1.8.8, Adafruit ADS1X15 2.6.2, and Adafruit BusIO 1.17.4.
+
+| Board | FQBN | Examples | Result |
+|---|---|---:|---|
+| Arduino Uno | `arduino:avr:uno` | 6 of 6 | Passed locally |
+| Arduino Nano | `arduino:avr:nano` | 6 of 6 | Passed locally |
+| Arduino Pro Mini | `arduino:avr:pro` | 6 of 6 | Passed locally |
+| LilyPad Arduino | `arduino:avr:lilypad` | 6 of 6 | Passed locally |
 
 ## Example Compilation
 
@@ -64,12 +66,27 @@ Compile each example separately:
 
 | Test | Result | Evidence / limitation |
 |---|---|---|
+| Host unit tests | Passed locally | Build and run using the command below |
 | Library source and all six examples syntax-checked against repository mocks | Passed locally | `g++ -std=c++11 -Wall -Wextra -Werror`; this does not replace a build with the Arduino core and Adafruit libraries |
-| Host unit tests | Not run | `test/test_SPECTRA_8.cpp` is empty in this checkout |
-| Arduino board/example builds | Pending | The GitHub Actions workflow is configured; check its run results |
+| Arduino board/example builds | Passed locally | All 24 combinations in the matrix above compiled |
+| GitHub Actions run | Not checked | The workflow is configured, but this local-only review did not push changes or inspect remote runs |
 | Physical sensor hardware | Pending | No hardware test results are recorded |
 
 Do not mark a test as passed without performing it.
+
+Run the host unit tests from the repository root with:
+
+```sh
+g++ -std=c++11 -Wall -Wextra -Werror \
+  -Itest/mocks -Isrc \
+  test/test_SPECTRA_8.cpp \
+  test/mocks/mocks_arduino_runtime.cpp \
+  src/SPECTRA_8.cpp \
+  -o /tmp/spectra8-host-tests
+/tmp/spectra8-host-tests
+```
+
+The host tests cover default configuration and channel mapping, invalid configurations, ADC initialization failure, transactional read failure, calibration, polarity, classification, position, thresholds, and bounds-safe getters.
 
 ## Current Verification Status
 

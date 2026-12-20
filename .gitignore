@@ -1,0 +1,53 @@
+
+# Arduino build files
+build/
+*.elf
+*.hex
+*.eep
+*.map
+*.o
+*.a
+*.d
+*.exe
+
+# Arduino IDE
+*.ino.cpp
+*.ino.with_bootloader.bin
+*.ino.with_bootloader.hex
+arduino/
+arduino_build_*/
+arduino_cache_*/
+
+# PlatformIO
+.pio/
+.platformio/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# IDE settings
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# Test outputs
+test-results/
+coverage/

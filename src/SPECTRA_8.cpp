@@ -21,6 +21,43 @@
 
 #include "SPECTRA_8.h"
 
+namespace {
+
+bool isValidConfig(const SPECTRA8Config &config) {
+  if (config.adc1Address < 0x48 || config.adc1Address > 0x4B ||
+      config.adc2Address < 0x48 || config.adc2Address > 0x4B ||
+      config.adc1Address == config.adc2Address) {
+    return false;
+  }
+
+  switch (config.gain) {
+    case GAIN_TWOTHIRDS:
+    case GAIN_ONE:
+    case GAIN_TWO:
+    case GAIN_FOUR:
+    case GAIN_EIGHT:
+    case GAIN_SIXTEEN:
+      break;
+    default:
+      return false;
+  }
+
+  if (config.blackThreshold > 1000 ||
+      config.minimumCalibrationRange == 0 ||
+      config.minimumCalibrationRange > 32767 ||
+      config.positionMinimumStrength > 1000) {
+    return false;
+  }
+
+  for (uint8_t i = 0; i < SPECTRA8_SENSOR_COUNT; ++i) {
+    if (config.channelMap[i] > 3) return false;
+  }
+
+  return true;
+}
+
+}
+
 SPECTRA8::SPECTRA8() : wire_(&Wire), adc1Ready_(false), adc2Ready_(false),
   calibrationValid_(false), positionValid_(false), position_(0), error_(0),
   blackCount_(0), whiteCount_(0), leftCount_(0), rightCount_(0),
@@ -40,6 +77,10 @@ SPECTRA8::SPECTRA8() : wire_(&Wire), adc1Ready_(false), adc2Ready_(false),
 bool SPECTRA8::begin(TwoWire *wire) { return begin(config_, wire); }
 
 bool SPECTRA8::begin(const SPECTRA8Config &config, TwoWire *wire) {
+  adc1Ready_ = adc2Ready_ = false;
+  resetCalibration();
+  if (!isValidConfig(config)) return false;
+
   config_ = config;
   wire_ = wire ? wire : &Wire;
   wire_->begin();
@@ -63,11 +104,13 @@ void SPECTRA8::resetCalibration() {
 
 bool SPECTRA8::read() {
   if (!adc1Ready_ || !adc2Ready_) return false;
+  int16_t nextRaw[SPECTRA8_SENSOR_COUNT];
   for (uint8_t i=0; i<8; ++i) {
     uint8_t ch=config_.channelMap[i];
-    raw_[i] = (i < 4) ? adc1_.readADC_SingleEnded(ch) : adc2_.readADC_SingleEnded(ch);
-    if (raw_[i] < 0) return false;
+    nextRaw[i] = (i < 4) ? adc1_.readADC_SingleEnded(ch) : adc2_.readADC_SingleEnded(ch);
+    if (nextRaw[i] < 0) return false;
   }
+  for (uint8_t i=0; i<8; ++i) raw_[i] = nextRaw[i];
   return true;
 }
 

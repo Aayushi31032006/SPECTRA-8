@@ -1,6 +1,6 @@
 # Examples Guide
 
-All examples are located under `examples/` and are intended to be opened from the Arduino IDE **File → Examples → SPECTRA8** menu after installation.
+All examples are located under `examples/` and are intended to be opened from the Arduino IDE **File → Examples → SPECTRA-8** menu after installation.
 
 | Example | Purpose | Prerequisite |
 |---|---|---|

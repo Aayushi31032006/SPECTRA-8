@@ -43,7 +43,7 @@ To install SPECTRA-8 manually:
 1. Download and extract this repository.
 2. Copy the folder containing `library.properties`, `src/`, and `examples/` into your Arduino sketchbook's `libraries` folder.
 3. Restart Arduino IDE.
-4. Open **File → Examples → SPECTRA8**.
+4. Open **File → Examples → SPECTRA-8**.
 
 For board setup, dependency details, and a recommended first-run sequence, see [Installation](docs/INSTALLATION.md) and [Hardware Setup](docs/HARDWARE_SETUP.md).
 
@@ -115,7 +115,7 @@ Position is a weighted coordinate from `0` (S1, left) to `65535` (S8, right), wi
 
 ## Project status
 
-This is an early development version (`0.1.0`, as listed in `library.properties`), not a hardware-verified release. Arduino CLI is not installed in this environment, and the unit-test source file is currently empty, so no host unit-test or real Arduino build is claimed here. The GitHub Actions workflow is configured to compile all six examples against four AVR board targets; check its status on GitHub for the latest results. Physical sensor hardware has not been verified.
+This is development version `0.1.0`, not a hardware-verified release. Host unit tests and strict syntax checks against local Arduino/ADS1115 mocks pass. All six examples also compiled locally with Arduino CLI 1.6.1, Arduino AVR Boards 1.8.8, Adafruit ADS1X15 2.6.2, and Adafruit BusIO 1.17.4 for Uno, Nano, Pro Mini, and LilyPad (24 builds total). This verifies compilation only; physical sensor hardware has not been tested. GitHub Actions is configured for the same compile matrix and host tests, but its remote run status has not been checked during this local-only review.
 
 Please report reproducible issues with the board and core version, Adafruit ADS1X15 and BusIO versions, wiring, sketch used, and full compiler or runtime output. See [Testing and Compatibility](docs/TESTING.md) for the validation status and release checks.
 

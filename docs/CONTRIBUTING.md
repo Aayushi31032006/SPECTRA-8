@@ -28,8 +28,8 @@ Provide enough information to reproduce the issue, including the board, IDE vers
 
 ## Contributors
 
-- Aayushi Jitendra Ramani — Lead Contributor
-- Jiya Modak — Second Lead Contributor
+- Aayushi Jitendra Ramani — Contributor
+- Jiya Modak —  Contributor
 - Tanvi Gopale — Contributor
 - Aryan Ramesh Chandran — Contributor
 

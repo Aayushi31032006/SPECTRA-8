@@ -2,6 +2,7 @@
 
 ## Both ADCs are not detected
 
+- Check that the configured addresses are distinct ADS1115 addresses from `0x48` through `0x4B`.
 - Check SDA on Nano A4 and SCL on Nano A5.
 - Check common ground and module supply voltage.
 - Confirm that ADC #1 and ADC #2 have distinct addresses (`0x48` and `0x49` by default).
@@ -36,6 +37,8 @@ The current implementation requires all eight channels to have a min-to-max raw 
 - Keep the sensor at its normal operating height.
 - Confirm all channels respond to the surface change.
 - Reduce the minimum range only if measurements show that the sensor genuinely has a smaller but reliable range; do not lower it merely to hide a wiring fault.
+
+`begin(config)` also returns false without initializing the bus if the configuration uses duplicate/out-of-range ADC addresses, a channel number above 3, an unsupported gain, or thresholds/ranges outside their allowed limits.
 
 ## Black/white classification is wrong
 

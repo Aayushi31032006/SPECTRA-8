@@ -32,7 +32,7 @@ bool begin(TwoWire *wire = &Wire);
 bool begin(const SPECTRA8Config &config, TwoWire *wire = &Wire);
 ```
 
-Copies the supplied configuration, initializes both ADS1115 devices, and applies the configured gain. Returns `true` only if both `begin()` calls report success. The default overload uses the constructor's default configuration. The current implementation does not validate configuration fields before passing them to the ADC library.
+Validates and copies the supplied configuration, initializes both ADS1115 devices, and applies the configured gain. Returns `true` only if the configuration is valid and both ADCs initialize. Valid configurations use distinct ADS1115 addresses from `0x48` through `0x4B`, channel numbers 0–3, a supported gain, `blackThreshold` and `positionMinimumStrength` from 0–1000, and a `minimumCalibrationRange` from 1–32767. Starting initialization clears old calibration and derived state. Invalid configurations return `false` without initializing the I2C bus.
 
 Example:
 
@@ -46,7 +46,7 @@ if (!sensors.begin()) {
 
 | Method | Return | Description |
 |---|---|---|
-| `read()` | `bool` | Reads all eight channels sequentially. Returns false if either ADC was not initialized or a returned reading is negative. If a later channel fails, earlier raw values from that call may already have been stored. |
+| `read()` | `bool` | Reads all eight channels sequentially. Returns false if either ADC was not initialized or a returned reading is negative. Raw values are updated only after all eight reads succeed, so a failed read does not partially replace the previous sample. |
 | `calibrate(uint32_t durationMs = 10000UL)` | `bool` | Collects per-channel minimum and maximum values during the requested interval. Returns true only if all eight channel ranges meet the configured minimum. This call blocks while calibration runs. |
 | `normalize()` | `bool` | Converts current raw readings to per-channel values from 0 to 1000 using calibration extrema, then computes black strength using configured polarity. |
 | `classify()` | `void` | Classifies each channel as black or white using `blackThreshold` and updates counts/percentage. Call after a successful `normalize()`. |
@@ -112,7 +112,7 @@ The 0–65535 value is a scaled position coordinate, **not** 16-bit sensor measu
 
 ## Important implementation notes
 
-- `read()` reads channels sequentially, not simultaneously. A failed read can leave a mixture of new and previous raw values.
+- `read()` reads channels sequentially, not simultaneously. A failed read leaves the previous complete raw sample intact.
 - A new read does not invalidate previously normalized, classified, or calculated state. Follow the recommended processing sequence after each successful read.
 - The Adafruit ADS1X15 API used here does not provide a per-conversion I2C success flag through `readADC_SingleEnded()`; a nonnegative returned value should not be treated as complete proof of a healthy electrical connection.
 - `isLineDetected()` currently means one or more sensors are classified black. Applications needing noise rejection should implement an additional multi-sample or multi-sensor criterion.
